@@ -16,6 +16,7 @@
    • livret : affiché sous le nom du compositeur, un peu plus petit.
    • equipe : blocs de crédits sous le texte. Chaque bloc est
      ["Titre", [ ["Rôle", "Nom"], "ligne simple", … ]].
+   • lien : ["Texte du bouton", "https://…"] pour renvoyer vers un site extérieur.
    • creditPhotos : ajouté à la légende de chaque photo du projet.
    ===================================================================== */
 
@@ -152,6 +153,7 @@ const PROJETS = [
       ]]
     ],
     pdf: null,
+    lien: ["Voir la production sur le site de Sanxay", "https://www.operasanxay.fr/portfolio/2023_dongiovanni/"],
     creditPhotos: "Cyril Cosson - Soirées Lyriques de Sanxay",
     imageAccueil: "images/don-giovanni-spectacle-1.jpg",
     images: [

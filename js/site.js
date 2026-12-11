@@ -4,6 +4,7 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = v => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>"); // *texte* = italique
   const main = $("#contenu");
+  const iconeLien = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   const nav = $("#onglets");
   const iconePdf = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
 
@@ -144,6 +145,7 @@
             <aside class="p-fiche">
               <dl>${p.fiche.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${Array.isArray(v) ? `<ul>${v.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : fmt(v)}</dd>`).join("")}</dl>
               ${pdf}
+              ${p.lien ? `<a class="p-pdf" href="${esc(p.lien[1])}" target="_blank" rel="noopener">${iconeLien} ${esc(p.lien[0])}</a>` : ""}
             </aside>
           </div>
           ${p.equipe ? `<div class="p-equipe">${p.equipe.map(([t, lignes]) => `
