@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Fleur de Becdelièvre</title>
+<meta name="claude:search" content="Site portfolio d'une metteure en scène d'opéra et de théâtre, avec une page d'accueil et cinq pages projet. On survole des bandes vert sombre et bordeaux qui dévoilent une photo et un court texte, puis on clique pour ouvrir le projet et sa galerie. Style élégant et minimaliste, titres en Italiana, texte en EB Garamond, fond écru.">
+<meta name="description" content="Portfolio de Fleur de Becdelièvre, metteure en scène et assistante metteur en scène.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="marque" href="#accueil">Fleur de Becdelièvre</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="onglets" aria-label="Ouvrir le menu des projets"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <nav class="onglets" aria-label="Projets" id="onglets"></nav>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<footer class="pied">
+  <p class="pied-nom">Fleur de Becdelièvre</p>
+  <p class="pied-metier">Metteure en scène et assistante metteur en scène</p>
+  <p class="pied-contact" id="pied-contact"></p>
+</footer>
+
+<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
+  <button class="v-fermer" type="button" aria-label="Fermer">×</button>
+  <button class="v-nav v-prec" type="button" aria-label="Photo précédente">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="v-nav v-suiv" type="button" aria-label="Photo suivante">›</button>
+</div>
+
+<script src="js/contenu.js?v=6"></script>
+<script src="js/site.js?v=6"></script>
+</body>
+</html>
