@@ -2,6 +2,7 @@
 {
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = v => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>"); // *texte* = italique
   const main = $("#contenu");
   const nav = $("#onglets");
   const iconePdf = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
@@ -13,11 +14,41 @@
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu des projets");
   };
+  /* Menu déroulant flottant, visible quand le bandeau du haut s'est retiré */
+  const flot = document.createElement("div");
+  flot.className = "flottant";
+  flot.innerHTML = `<button class="flot-btn" type="button" aria-expanded="false" aria-controls="deroulant"><span>Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    <nav class="deroulant" id="deroulant" aria-label="Menu">
+      <a href="#accueil" data-id=""><small>—</small>Accueil</a>
+      ${PROJETS.map(p => `<a href="#${esc(p.id)}" data-id="${esc(p.id)}"><small>${esc(p.numero)}</small>${esc(p.titre)}</a>`).join("")}
+      ${SITE.cv ? `<a class="deroulant-cv" href="${esc(SITE.cv)}" target="_blank" rel="noopener">Télécharger le CV</a>` : ""}
+    </nav>`;
+  document.body.appendChild(flot);
+  const flotBtn = flot.querySelector(".flot-btn");
+  const deroule = open => {
+    document.body.classList.toggle("deroulant-ouvert", open);
+    flotBtn.setAttribute("aria-expanded", String(open));
+  };
   document.addEventListener("click", e => {
     if (e.target.closest(".menu-btn")) { e.preventDefault(); menu(!document.body.classList.contains("menu-ouvert")); }
     else if (e.target.closest(".onglets a")) menu(false);
+    if (e.target.closest(".flot-btn")) { e.preventDefault(); deroule(!document.body.classList.contains("deroulant-ouvert")); }
+    else if (!e.target.closest(".deroulant") || e.target.closest(".deroulant a")) {
+      const lien = e.target.closest(".deroulant a[data-id]");
+      if (lien && lien.getAttribute("href") === (location.hash || "#accueil")) window.scrollTo({ top: 0, behavior: "smooth" });
+      deroule(false);
+    }
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { menu(false); deroule(false); } });
+  const entete = $(".entete");
+  const surDefilement = () => {
+    const bas = window.scrollY > entete.offsetHeight + 40;
+    if (bas !== document.body.classList.contains("defile")) {
+      document.body.classList.toggle("defile", bas);
+      if (!bas) deroule(false); else menu(false);
+    }
+  };
+  window.addEventListener("scroll", surDefilement, { passive: true });
   if (SITE.contact) $("#pied-contact").innerHTML = `<span>Contact</span><a href="mailto:${esc(SITE.contact)}">${esc(SITE.contact)}</a>`;
 
   /* ---------- Accueil ---------- */
@@ -52,7 +83,7 @@
               <div>
                 <h3 class="bande-titre">${esc(p.titre)}</h3>
                 <p class="bande-sous">${esc(p.sousTitre)}</p>
-                <p class="bande-texte">${esc(p.accroche)}</p>
+                <p class="bande-texte">${fmt(p.accroche)}</p>
                 <span class="bande-lien">Voir le projet <span></span></span>
               </div>
             </div>
@@ -61,6 +92,8 @@
       </ul>
     </section>`;
   }
+
+  const legende = (p, k) => fmt(p.images[k]?.[1] || "") + (p.creditPhotos ? `<span class="c-credit">© ${esc(p.creditPhotos)}</span>` : "");
 
   /* ---------- Page projet ---------- */
   function projet(p, i) {
@@ -79,17 +112,18 @@
           <p class="p-num">Projet ${esc(p.numero)}</p>
           <h1>${esc(p.titre)}</h1>
           <p class="p-sep-sous">${esc(p.sousTitre)}</p>
+          ${p.livret ? `<p class="p-livret">${esc(p.livret)}</p>` : ""}
         </div>
       </section>
       <section class="carrousel" aria-roledescription="carrousel" aria-label="Photos du projet">
         <div class="c-piste" tabindex="0">
           ${p.images.map(([src, leg], k) => `
           <figure class="c-diapo" data-i="${k}" aria-label="${k + 1} sur ${p.images.length}">
-            <img src="${esc(src)}" alt="${esc(leg)}" ${k ? 'loading="lazy"' : ""}>
+            <img src="${esc(src)}" alt="${esc(leg.replace(/\*/g, ""))}" ${k ? 'loading="lazy"' : ""}>
           </figure>`).join("")}
         </div>
         <div class="c-barre">
-          <p class="c-legende" aria-live="polite">${esc(p.images[0]?.[1] || "")}</p>
+          <p class="c-legende" aria-live="polite">${legende(p, 0)}</p>
           <div class="c-commandes">
             <button class="c-prec" type="button" aria-label="Photo précédente">‹</button>
             <span class="c-compte">1 / ${p.images.length}</span>
@@ -101,21 +135,26 @@
         <div class="p-page-cadre revele">
           <h2>${esc(p.titre)}</h2>
           <p class="p-page-sous">${esc(p.sousTitre)}</p>
+          ${p.livret ? `<p class="p-livret">${esc(p.livret)}</p>` : ""}
           <div class="p-grille">
             <div class="p-texte">
-              ${p.texte.map(t => `<p>${esc(t)}</p>`).join("")}
-              ${p.citation ? `<blockquote class="p-citation">${esc(p.citation)}</blockquote>` : ""}
+              ${p.texte.map(t => `<p>${fmt(t)}</p>`).join("")}
+              ${p.accroche && !p.sansPhrase ? `<blockquote class="p-citation">${fmt(p.accroche)}</blockquote>` : ""}
             </div>
             <aside class="p-fiche">
-              <dl>${p.fiche.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${Array.isArray(v) ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc(v)}</dd>`).join("")}</dl>
+              <dl>${p.fiche.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${Array.isArray(v) ? `<ul>${v.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : fmt(v)}</dd>`).join("")}</dl>
               ${pdf}
             </aside>
           </div>
+          ${p.equipe ? `<div class="p-equipe">${p.equipe.map(([t, lignes]) => `
+            <section><h3>${esc(t)}</h3><ul>${lignes.map(l => Array.isArray(l)
+              ? `<li><span>${esc(l[0])}</span>${fmt(l[1])}</li>`
+              : `<li class="seul">${fmt(l)}</li>`).join("")}</ul></section>`).join("")}</div>` : ""}
         </div>
       </section>
       <nav class="p-suite" aria-label="Autres projets">
-        <a href="#${esc(prec.id)}"><small>Projet précédent</small><strong>${esc(prec.titre)}</strong></a>
-        <a href="#${esc(suiv.id)}"><small>Projet suivant</small><strong>${esc(suiv.titre)}</strong></a>
+        <a class="${esc(prec.couleur)}" href="#${esc(prec.id)}"><small>Projet précédent</small><strong>${esc(prec.titre)}</strong></a>
+        <a class="${esc(suiv.couleur)}" href="#${esc(suiv.id)}"><small>Projet suivant</small><strong>${esc(suiv.titre)}</strong></a>
       </nav>
     </article>`;
   }
@@ -123,13 +162,14 @@
   /* ---------- Visionneuse ---------- */
   const vis = $("#visionneuse"), visImg = vis.querySelector("img"), visLeg = vis.querySelector("figcaption");
   let serie = [], pos = 0, dernierFocus = null;
+  let serieProjet = null;
   function montrer(k) {
     pos = (k + serie.length) % serie.length;
-    visImg.src = serie[pos][0]; visImg.alt = serie[pos][1]; visLeg.textContent = serie[pos][1];
+    visImg.src = serie[pos][0]; visImg.alt = serie[pos][1].replace(/\*/g, ""); visLeg.innerHTML = legende(serieProjet, pos);
     vis.querySelectorAll(".v-nav").forEach(b => b.hidden = serie.length < 2);
   }
-  function ouvrir(images, k) {
-    serie = images; dernierFocus = document.activeElement;
+  function ouvrir(p, k) {
+    serieProjet = p; serie = p.images; dernierFocus = document.activeElement;
     vis.hidden = false; document.body.style.overflow = "hidden";
     montrer(k); vis.querySelector(".v-fermer").focus();
   }
@@ -160,10 +200,10 @@
     const p = PROJETS[i];
     main.innerHTML = p ? projet(p, i) : accueil();
     document.title = p ? `${p.titre} · ${SITE.nom}` : `Portfolio ${SITE.nom}`;
-    nav.querySelectorAll("a").forEach(a => a.dataset.id === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll(".onglets a, .deroulant a[data-id]").forEach(a => a.dataset.id === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 
     if (p) {
-      main.querySelectorAll("[data-i]").forEach(el => el.addEventListener("click", () => ouvrir(p.images, +el.dataset.i)));
+      main.querySelectorAll("[data-i]").forEach(el => el.addEventListener("click", () => ouvrir(p, +el.dataset.i)));
       const piste = main.querySelector(".c-piste");
       const diapos = [...main.querySelectorAll(".c-diapo")];
       const leg = main.querySelector(".c-legende"), compte = main.querySelector(".c-compte");
@@ -177,7 +217,7 @@
       });
       piste.addEventListener("scroll", () => {
         const k = Math.round(piste.scrollLeft / piste.clientWidth);
-        if (k !== courant && diapos[k]) { courant = k; leg.textContent = p.images[k][1]; compte.textContent = `${k + 1} / ${diapos.length}`; }
+        if (k !== courant && diapos[k]) { courant = k; leg.innerHTML = legende(p, k); compte.textContent = `${k + 1} / ${diapos.length}`; }
       }, { passive: true });
       if (diapos.length < 2) main.querySelector(".c-commandes").hidden = true;
     }
@@ -185,6 +225,6 @@
     window.scrollTo({ top: 0, behavior: "instant" });
     if (p) main.focus({ preventScroll: true });
   }
-  window.addEventListener("hashchange", () => { menu(false); afficher(); });
+  window.addEventListener("hashchange", () => { menu(false); deroule(false); afficher(); surDefilement(); });
   afficher();
 }

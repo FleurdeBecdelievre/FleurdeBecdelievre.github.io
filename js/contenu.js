@@ -10,6 +10,13 @@
    • fiche : chaque ligne est ["Intitulé", "valeur"] ; pour plusieurs lignes,
      mettez une liste : ["Missions", ["ligne 1", "ligne 2"]].
    • couleur : "vert" ou "bordeaux" (alternance comme dans le modèle).
+   • Pour mettre un mot en italique, entourez-le d'étoiles : *Sacre du printemps*.
+   • accroche : la petite phrase en italique, affichée à la fois sur l'accueil
+     (au survol) et à la fin du texte du projet.
+   • livret : affiché sous le nom du compositeur, un peu plus petit.
+   • equipe : blocs de crédits sous le texte. Chaque bloc est
+     ["Titre", [ ["Rôle", "Nom"], "ligne simple", … ]].
+   • creditPhotos : ajouté à la légende de chaque photo du projet.
    ===================================================================== */
 
 
@@ -29,25 +36,25 @@ const PROJETS = [
     titre: "Atelier Dramaturgique",
     couleur: "vert",
     sousTitre: "Université Paris 8",
-    accroche: "Un atelier théorique et pratique, où un thème est porté à la scène chaque année : mise en scène, dramaturgie, lumière, scénographie et interprétation.", // petit texte qui apparaît au survol sur l'accueil
+    accroche: "Du corps à la scène : habiter l’espace que dessine la musique.",
     texte: [
       "L’atelier propose un travail à la fois théorique et pratique à partir d’un thème qui est porté à la scène en fin d’année. Durant tout le processus, les participant·es sont invité·es à se poser la question de la présence du corps dans un espace spécifique qui est celui défini par le discours musical. Toute forme d’expression musicale, théâtrale, chorégraphique est prise en compte.",
       "J’ai eu la possibilité de participer à l’élaboration d’un spectacle en occupant les fonctions suivantes : metteure en scène, dramaturge, éclairagiste, scénographe, interprète (chant, théâtre)."
     ],
-    citation: "",
     fiche: [
       ["Rôle", "Metteure en scène, dramaturge et scénographe"],
       ["Cadre", "Atelier dramaturgie, Université Paris 8 (Musicologie)"],
       ["Direction pédagogique", "Carmelo Agnello"],
-      ["Spectacles", ["Récits en scène : les dessous de la parole (2023)", "Des mots, des voix… (juin 2024)", "Corps à cœurs (juin 2026)"]],
-      ["Années", "2023 – 2026"]
+      ["Spectacles", ["*L’Écho d’une absence* (juin 2022)", "*Récits en scène : les dessous de la parole* (2023)", "*Des mots, des voix…* (juin 2024)", "*Corps à cœurs* (juin 2026)"]],
+      ["Années", "2022 – 2026"]
     ],
     pdf: null,                      // null = pas de bouton PDF pour ce projet
     imageAccueil: "images/atelier-repetition.jpg",
     images: [
       ["images/atelier-repetition.jpg", "En répétition"],
-      ["images/atelier-des-mots-des-voix.jpg", "Des mots, des voix…, affiche, juin 2024"],
-      ["images/atelier-corps-a-coeurs.jpg", "Corps à cœurs, affiche, juin 2026"]
+      ["images/atelier-echo-d-une-absence-2022.jpg", "*L’Écho d’une absence*, affiche, juin 2022"],
+      ["images/atelier-des-mots-des-voix.jpg", "*Des mots, des voix…*, affiche, juin 2024"],
+      ["images/atelier-corps-a-coeurs.jpg", "*Corps à cœurs*, affiche, juin 2026"]
     ]
   },
   {
@@ -56,25 +63,24 @@ const PROJETS = [
     titre: "La Danse des morts",
     couleur: "bordeaux",
     sousTitre: "Arthur Honegger",
-    accroche: "Dans une église, un tourbillon infernal de voix et de danseurs : la mort s’y déplace comme un murmure d’étourneaux.",
+    accroche: "Chœur, orchestre et danseurs s’unissent dans un tourbillon infernal de cette danse macabre.",
     texte: [
       "Projet artistique dans le cadre du cours « Histoire dans la Musique et la Musique dans l’Histoire » de Clotilde Verwaerde à l’Université Paris 8.",
       "La scène se passe dans une église, monument qui permet une spatialisation des voix et une proximité avec le spectateur. Il se dégage de cette œuvre un tourbillon infernal grâce à l’écriture musicale de l’orchestre et à l’écriture polyphonique du chœur.",
-      "Ce vertige est incarné par des danseurs, qui représentent la mort et des personnages du XXᵉ siècle. Pour la mort, celle-ci se déplace en groupe comme un murmure d’étourneaux. Il y a également des danses traditionnelles du Moyen Âge qui se transforment petit à petit en danses triviales inspirées de la chorégraphie du Sacre du printemps."
+      "Ce vertige est incarné par des danseurs, qui représentent la mort et des personnages du XXᵉ siècle. Pour la mort, celle-ci se déplace en groupe comme un murmure d’étourneaux. Il y a également des danses traditionnelles du Moyen Âge qui se transforment petit à petit en danses triviales inspirées de la chorégraphie du *Sacre du printemps*."
     ],
-    citation: "La mort se déplace en groupe comme un murmure d’étourneaux.",
     fiche: [
-      ["Œuvre", "La Danse des morts, H. 131 : II. Danse des morts"],
+      ["Œuvre", "*La Danse des morts*, H. 131 : II. Danse des morts"],
       ["Compositeur", "Arthur Honegger"],
-      ["Cadre", "Cours de Clotilde Verwaerde, Université Paris 8"],
-      ["Rôle", "À compléter"],
-      ["Année", "À compléter"]
+      ["Cadre", "Cours Histoire dans la Musique et la Musique dans l’Histoire (Musicologie), Université Paris 8"],
+      ["Rôle", "Metteure en scène"],
+      ["Année", "2025"]
     ],
-    pdf: "",                        // ← mettre ici le lien du PDF
+    pdf: "documents/La-Danse-des-morts-note-d-intention.pdf",
     imageAccueil: "images/danse-des-morts-1.jpg",
     images: [
-      ["images/danse-des-morts-1.jpg", "Gravure, « Der König »"],
-      ["images/danse-des-morts-2.jpg", "Gravure, danse macabre"]
+      ["images/danse-des-morts-1.jpg", "Gravure, « Der König », Grand-Bâle en 1616, Merian, éditions de 1621-1649-1725"],
+      ["images/danse-des-morts-2.jpg", "Gravure, danse macabre, Grand-Bâle en 1616, Merian, éditions de 1621-1649-1725"]
     ]
   },
   {
@@ -83,25 +89,24 @@ const PROJETS = [
     titre: "L’Elisir d’Amore",
     couleur: "vert",
     sousTitre: "Gaetano Donizetti",
-    accroche: "L’Elisir d’Amore relu à la lumière de la Commedia dell’Arte : masques, contrastes et personnages au bord de la caricature.",
+    accroche: "« Charlatan, fanfaron, amoureux timide : on rit sous le masque, on aime sans fard. »",
     texte: [
       "Projet artistique de fin de Licence de Musicologie à l’Université Paris 8.",
-      "La plupart des représentations de L’Elisir d’Amore représentent la campagne avec les bottes de paille et le soleil. Finalement, en lisant la genèse de cette œuvre, je me suis aperçue de la forte influence de la Commedia dell’Arte sur les personnages et sur l’histoire.",
+      "La plupart des représentations de *L’Elisir d’Amore* représentent la campagne avec les bottes de paille et le soleil. Finalement, en lisant la genèse de cette œuvre, je me suis aperçue de la forte influence de la Commedia dell’Arte sur les personnages et sur l’histoire.",
       "J’ai poussé cette réflexion jusqu’au bout. C’est une gageure, car il ne faut pas tomber dans la caricature, sinon l’empathie et l’identification du spectateur ne se feront pas. Mais nous pouvons jouer avec tous les contrastes que donne cette thématique : porter ou non un masque à certains moments, la caractérisation des personnages qui rend le moment comique, représentation ou non-représentation… Il y a une forte palette à explorer."
     ],
-    citation: "Il y a une forte palette à explorer.",
     fiche: [
-      ["Œuvre", "L’Elisir d’Amore, Donizetti"],
-      ["Cadre", "Projet de fin de Licence de Musicologie, Université Paris 8"],
-      ["Rôle", "À compléter"],
-      ["Année", "À compléter"]
+      ["Œuvre", "*L’Elisir d’Amore*, Donizetti"],
+      ["Cadre", "Projet de fin de Licence, Université Paris 8 (Musicologie)"],
+      ["Rôle", "Metteure en scène"],
+      ["Année", "2026"]
     ],
     pdf: "",                        // ← mettre ici le lien du PDF
     imageAccueil: "images/elisir-1.jpg",
     images: [
-      ["images/elisir-1.jpg", "Référence picturale"],
-      ["images/elisir-2.jpg", "Référence picturale, personnages"],
-      ["images/elisir-3.jpg", "Scène comique, les escaliers du proscenium divergent"]
+      ["images/elisir-1.jpg", "*Scène de la Comédie Italienne*, 1753, Nicolas LANCRET"],
+      ["images/elisir-2.jpg", "*Les acteurs de la Comédie italienne*, 1734, Nicolas LANCRET"],
+      ["images/elisir-3.jpg", "*Scena comica*, 1545, Sebastiano Serlio"]
     ]
   },
   {
@@ -110,25 +115,50 @@ const PROJETS = [
     titre: "Don Giovanni",
     couleur: "bordeaux",
     sousTitre: "Wolfgang Amadeus Mozart",
+    livret: "Livret de Lorenzo da Ponte",
     accroche: "Assister à la création de la mise en scène : dramaturgie, chorégraphies et direction d’acteurs aux côtés du metteur en scène.",
+    sansPhrase: true,               // pas de petite phrase en italique à la fin du texte
     texte: [
       "Assister à la création de la mise en scène et collaborer avec le metteur en scène sur la dramaturgie, les chorégraphies et la direction d’acteurs."
     ],
-    citation: "",
     fiche: [
-      ["Œuvre", "Don Giovanni, W. A. Mozart"],
+      ["Œuvre", "*Don Giovanni*, W. A. Mozart"],
       ["Rôle", "Assistante metteur en scène"],
       ["Mise en scène", "Jean-Christophe Mast"],
       ["Lieu", "Festival des Soirées Lyriques de Sanxay"],
       ["Dates", "Novembre 2022 – août 2023"]
     ],
+    equipe: [
+      ["Équipe artistique", [
+        ["Direction musicale", "Marc Leroy-Calatayud"],
+        ["Mise en scène", "Jean-Christophe Mast"],
+        ["Scénographie et costumes", "Jérôme Bourdin"],
+        ["Création lumières", "Pascal Noël"],
+        ["Création maquillage et perruques", "Sandrine Legrand, Angel Humeau"],
+        ["Assistante à la mise en scène", "Fleur de Becdelièvre"]
+      ]],
+      ["Distribution", [
+        ["Don Giovanni", "Florian Sempey"],
+        ["Donna Anna", "Klara Kolonits"],
+        ["Leporello", "Adrian Sampetrean"],
+        ["Donna Elvira", "Andreea Soare"],
+        ["Don Ottavio", "Granit Musliu"],
+        ["Zerlina", "Charlotte Bonnet"],
+        ["Masetto / Commandeur", "Adrien Mathonat"]
+      ]],
+      ["Orchestre et Chœur", [
+        "Orchestre et chœur des Soirées Lyriques de Sanxay",
+        ["Chef de chœur", "Stefano Visconti"]
+      ]]
+    ],
     pdf: null,
+    creditPhotos: "Cyril Cosson - Soirées Lyriques de Sanxay",
     imageAccueil: "images/don-giovanni-spectacle-1.jpg",
     images: [
-      ["images/don-giovanni-travail-1.jpg", "En travail"],
-      ["images/don-giovanni-spectacle-1.jpg", "Spectacle"],
-      ["images/don-giovanni-spectacle-2.jpg", "Spectacle, vue d’ensemble du plateau"],
-      ["images/don-giovanni-spectacle-3.jpg", "Spectacle"]
+      ["images/don-giovanni-travail-1.jpg", "Jean-Christophe Mast (metteur en scène), Fleur de Becdelièvre, Elias Champain (régisseur plateau)"],
+      ["images/don-giovanni-spectacle-1.jpg", "Charlotte Bonnet (Zerlina), Adrien Mathonat (Masetto), chœur des Soirées Lyriques de Sanxay"],
+      ["images/don-giovanni-spectacle-2.jpg", "Florian Sempey (Don Giovanni), Adrian Sampetrean (Leporello)"],
+      ["images/don-giovanni-spectacle-3.jpg", "Florian Sempey (Don Giovanni)"]
     ]
   },
   {
@@ -137,26 +167,51 @@ const PROJETS = [
     titre: "L’Enlèvement au Sérail",
     couleur: "vert",
     sousTitre: "Wolfgang Amadeus Mozart",
-    accroche: "Un sérail fantasmé, souvenir du Pacha Selim : une comédie de cages légères, entre opéra bouffe et opéra seria.",
+    livret: "Livret de Johann Gottlieb Stephanie",
+    accroche: "Entre opéra bouffe et opéra seria, le souvenir du Pacha Selim nous ouvre les portes du sérail.",
     texte: [
       "Collaboration avec le metteur en scène sur l’adaptation des dialogues en français. Assister sur la direction d’acteurs dans les parties parlées et chantées.",
       "Tout l’opéra est une réminiscence de ce que le Pacha Selim a vécu avec Konstanze. C’est une mise en scène fondée autour de ce personnage, qui est le seul à ne pas chanter dans l’opéra. Nous avons insisté sur le jeu d’acteur et l’évolution des sentiments du personnage.",
       "Pour le décor, nous avons eu l’idée du souvenir : le sérail est fantasmé, comme on l’imaginait au XVIIIᵉ siècle. C’est une prison, mais nous avons joué sur le thème du rêve en faisant des cages en moucharabieh, donc légères et avec des transparences.",
       "Nous avons traité cet opéra comme une comédie, dans les dialogues et les chorégraphies, avec le contraste entre les personnages de l’opéra bouffe (Pedrillo, Blondchen, Osmin) et ceux de l’opéra seria (Konstanze et Belmonte)."
     ],
-    citation: "Tout l’opéra est une réminiscence de ce que le Pacha Selim a vécu avec Konstanze.",
     fiche: [
-      ["Œuvre", "Die Entführung aus dem Serail, W. A. Mozart"],
+      ["Œuvre", "*Die Entführung aus dem Serail*, W. A. Mozart"],
       ["Rôle", "Assistante metteur en scène"],
       ["Mise en scène", "Jean-Christophe Mast"],
       ["Lieu", "Opéra de Saint-Étienne"],
       ["Dates", "Janvier – juin 2025"]
     ],
+    equipe: [
+      ["Équipe artistique", [
+        ["Direction musicale", "Giuseppe Grazioli"],
+        ["Mise en scène", "Jean-Christophe Mast"],
+        ["Décors, costumes", "Jérôme Bourdin"],
+        ["Lumières", "Michel Theuil"],
+        ["Création maquillage et coiffures", "Corinne Tasso"],
+        ["Assistante à la mise en scène", "Fleur de Becdelièvre"]
+      ]],
+      ["Distribution", [
+        ["Konstanze", "Ruth Iniesta"],
+        ["Blondchen", "Marie-Eve Munger"],
+        ["Belmonte", "Benoît-Joseph Meier"],
+        ["Pedrillo", "Kaëlig Boché"],
+        ["Osmin", "Sulkhan Jaiani"],
+        ["Selim Bassa, le Pacha (rôle parlé)", "Denis Baronnet"]
+      ]],
+      ["Orchestre et Chœur", [
+        "Orchestre Symphonique Saint-Étienne Loire",
+        "Chœur Lyrique Saint-Étienne Loire",
+        ["Direction", "Laurent Touche"],
+        ["Décors et costumes réalisés par", "les ateliers de l’Opéra de Saint-Étienne"]
+      ]]
+    ],
     pdf: null,
+    creditPhotos: "Cyrille Cauvet - Opéra de Saint-Etienne",
     imageAccueil: "images/enlevement-1.jpg",
     images: [
-      ["images/enlevement-1.jpg", "Spectacle"],
-      ["images/enlevement-2.jpg", "Spectacle, rideau"]
+      ["images/enlevement-1.jpg", "Kaëlig Boché (Pedrillo), Sulkhan Jaiani (Osmin), artistes de la figuration"],
+      ["images/enlevement-2.jpg", "Kaëlig Boché (Pedrillo), Sulkhan Jaiani (Osmin)"]
     ]
   }
 ];
