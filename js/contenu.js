@@ -52,7 +52,7 @@ const PROJETS = [
     imageAccueil: "images/atelier-repetition.jpg",
     images: [
       ["images/atelier-repetition.jpg", "En répétition"],
-      ["images/atelier-echo-d-une-absence-2022.jpg", "*L’Écho d’une absence*, affiche, juin 2022"],
+      ["images/atelier-echo-d-une-absence-2022.jpg", "Atelier dramaturgique 2022 : *L’Écho d’une absence*, affiche, juin 2022"],
       ["images/atelier-des-mots-des-voix.jpg", "*Des mots, des voix…*, affiche, juin 2024"],
       ["images/atelier-corps-a-coeurs.jpg", "*Corps à cœurs*, affiche, juin 2026"]
     ]
