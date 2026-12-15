@@ -149,7 +149,7 @@
             </aside>
           </div>
           ${p.equipe ? `<div class="p-equipe">${p.equipe.map(([t, lignes]) => `
-            <section><h3>${esc(t)}</h3><ul>${lignes.map(l => Array.isArray(l)
+            <section>${t ? `<h3>${esc(t)}</h3>` : ""}<ul>${lignes.map(l => Array.isArray(l)
               ? `<li><span>${esc(l[0])}</span>${fmt(l[1])}</li>`
               : `<li class="seul">${fmt(l)}</li>`).join("")}</ul></section>`).join("")}</div>` : ""}
         </div>

@@ -135,8 +135,8 @@ main:focus{outline:none}
   height:clamp(260px,min(72vh,64vw),760px);padding:0 var(--marge);cursor:zoom-in}
 .c-diapo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .c-barre{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:clamp(18px,2.4vw,28px) var(--marge) 0}
-.c-legende{margin:0;font-style:italic;font-weight:500;color:var(--rose)}
-.c-legende em,.visionneuse figcaption em{font-style:normal}
+.c-legende{margin:0;font-weight:500;color:var(--rose)}
+.c-legende em,.visionneuse figcaption em{font-style:italic}
 .c-credit{display:block;font-size:14px;font-weight:400;opacity:.8;margin-top:2px}
 .c-commandes{display:flex;align-items:center;gap:18px;color:var(--ecru)}
 .c-commandes[hidden]{display:none}
@@ -170,7 +170,8 @@ main:focus{outline:none}
 .p-equipe ul{list-style:none;margin:0;padding:0}
 .p-equipe li{margin:0 0 10px;color:var(--a);font-size:17px;font-weight:500;line-height:1.35}
 .p-equipe li span{display:block;color:var(--c);font-size:14px;font-weight:600;opacity:.8}
-.p-equipe li.seul{color:var(--c);font-style:italic}
+.p-equipe li.seul{color:var(--a)}
+.p-equipe section>ul:first-child{padding-top:6px}
 .p-pdf:hover{background:var(--c);color:var(--ecru)}
 .p-pdf.a-venir{opacity:.55;border-style:dashed;pointer-events:none}
 .p-pdf svg{width:18px;height:18px;flex:none}
@@ -204,7 +205,7 @@ main:focus{outline:none}
 .visionneuse[hidden]{display:none}
 .visionneuse figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;max-height:calc(100vh - 40px)}
 .visionneuse img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
-.visionneuse figcaption{color:var(--rose);font-style:italic;margin-top:12px;text-align:center}
+.visionneuse figcaption{color:var(--rose);margin-top:12px;text-align:center}
 .visionneuse button{background:none;border:0;color:var(--ecru);font:300 44px/1 var(--titre);cursor:pointer;min-width:44px;min-height:44px}
 .v-fermer{position:absolute;top:10px;right:16px}
 

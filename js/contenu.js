@@ -15,7 +15,7 @@
      (au survol) et à la fin du texte du projet.
    • livret : affiché sous le nom du compositeur, un peu plus petit.
    • equipe : blocs de crédits sous le texte. Chaque bloc est
-     ["Titre", [ ["Rôle", "Nom"], "ligne simple", … ]].
+     ["Titre", [ ["Rôle", "Nom"], "ligne simple", … ]]  (titre "" = pas de titre).
    • lien : ["Texte du bouton", "https://…"] pour renvoyer vers un site extérieur.
    • creditPhotos : ajouté à la légende de chaque photo du projet.
    ===================================================================== */
@@ -46,16 +46,16 @@ const PROJETS = [
       ["Rôle", "Metteure en scène, dramaturge et scénographe"],
       ["Cadre", "Atelier dramaturgie, Université Paris 8 (Musicologie)"],
       ["Direction pédagogique", "Carmelo Agnello"],
-      ["Spectacles", ["*L’Écho d’une absence* (juin 2022)", "*Récits en scène : les dessous de la parole* (2023)", "*Des mots, des voix…* (juin 2024)", "*Corps à cœurs* (juin 2026)"]],
+      ["Spectacles", ["*L’Écho d’une absence* (2022)", "*Récits en scène : les dessous de la parole* (2023)", "*Des mots, des voix…* (2024)", "*Corps à cœurs* (2026)"]],
       ["Années", "2022 – 2026"]
     ],
     pdf: null,                      // null = pas de bouton PDF pour ce projet
     imageAccueil: "images/atelier-repetition.jpg",
     images: [
       ["images/atelier-repetition.jpg", "En répétition"],
-      ["images/atelier-echo-d-une-absence-2022.jpg", "Atelier dramaturgique 2022 : *L’Écho d’une absence*, affiche, juin 2022"],
-      ["images/atelier-des-mots-des-voix.jpg", "*Des mots, des voix…*, affiche, juin 2024"],
-      ["images/atelier-corps-a-coeurs.jpg", "*Corps à cœurs*, affiche, juin 2026"]
+      ["images/atelier-echo-d-une-absence-2022.jpg", "*L’Écho d’une absence*, juin 2022"],
+      ["images/atelier-des-mots-des-voix.jpg", "*Des mots, des voix…*, juin 2024"],
+      ["images/atelier-corps-a-coeurs.jpg", "*Corps à cœurs*, juin 2026"]
     ]
   },
   {
@@ -64,7 +64,7 @@ const PROJETS = [
     titre: "La Danse des morts",
     couleur: "bordeaux",
     sousTitre: "Arthur Honegger",
-    accroche: "Chœur, orchestre et danseurs s’unissent dans un tourbillon infernal de cette danse macabre.",
+    accroche: "Chœur, orchestre et danseurs s’unissent dans le tourbillon infernal de cette danse macabre.",
     texte: [
       "Projet artistique dans le cadre du cours « Histoire dans la Musique et la Musique dans l’Histoire » de Clotilde Verwaerde à l’Université Paris 8.",
       "La scène se passe dans une église, monument qui permet une spatialisation des voix et une proximité avec le spectateur. Il se dégage de cette œuvre un tourbillon infernal grâce à l’écriture musicale de l’orchestre et à l’écriture polyphonique du chœur.",
@@ -98,7 +98,7 @@ const PROJETS = [
     ],
     fiche: [
       ["Œuvre", "*L’Elisir d’Amore*, Donizetti"],
-      ["Cadre", "Projet de fin de Licence, Université Paris 8 (Musicologie)"],
+      ["Cadre", "Projet de fin de Licence (Musicologie), Université Paris 8"],
       ["Rôle", "Metteure en scène"],
       ["Année", "2026"]
     ],
@@ -147,13 +147,12 @@ const PROJETS = [
         ["Zerlina", "Charlotte Bonnet"],
         ["Masetto / Commandeur", "Adrien Mathonat"]
       ]],
-      ["Orchestre et Chœur", [
+      ["", [
         "Orchestre et chœur des Soirées Lyriques de Sanxay",
         ["Chef de chœur", "Stefano Visconti"]
       ]]
     ],
     pdf: null,
-    lien: ["Voir la production sur le site de Sanxay", "https://www.operasanxay.fr/portfolio/2023_dongiovanni/"],
     creditPhotos: "Cyril Cosson - Soirées Lyriques de Sanxay",
     imageAccueil: "images/don-giovanni-spectacle-1.jpg",
     images: [
@@ -201,7 +200,7 @@ const PROJETS = [
         ["Osmin", "Sulkhan Jaiani"],
         ["Selim Bassa, le Pacha (rôle parlé)", "Denis Baronnet"]
       ]],
-      ["Orchestre et Chœur", [
+      ["", [
         "Orchestre Symphonique Saint-Étienne Loire",
         "Chœur Lyrique Saint-Étienne Loire",
         ["Direction", "Laurent Touche"],
