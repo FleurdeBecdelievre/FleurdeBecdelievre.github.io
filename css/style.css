@@ -164,6 +164,7 @@ main:focus{outline:none}
 .p-pdf{display:inline-flex;align-items:center;gap:12px;margin-top:40px;min-height:48px;padding:12px 24px;border:1px solid var(--c);color:var(--c);text-decoration:none;font-size:17px;font-weight:600;
   transition:background .35s var(--ease),color .35s var(--ease)}
 .p-texte em,.p-fiche em{font-style:italic}
+.p-texte .p-note{font-size:15px;font-style:italic;opacity:.8;margin-top:-.6em}
 .p-citation em{font-style:normal}
 .p-equipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px clamp(36px,5vw,72px);margin-top:clamp(56px,7vw,96px);padding-top:clamp(36px,4vw,52px);border-top:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
 .p-equipe h3{font-size:clamp(24px,2.4vw,30px);color:var(--c);margin-bottom:16px}

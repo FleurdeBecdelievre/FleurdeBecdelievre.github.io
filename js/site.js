@@ -140,6 +140,7 @@
           <div class="p-grille">
             <div class="p-texte">
               ${p.texte.map(t => `<p>${fmt(t)}</p>`).join("")}
+              ${p.note ? `<p class="p-note">${fmt(p.note)}</p>` : ""}
               ${p.accroche && !p.sansPhrase ? `<blockquote class="p-citation">${fmt(p.accroche)}</blockquote>` : ""}
             </div>
             <aside class="p-fiche">

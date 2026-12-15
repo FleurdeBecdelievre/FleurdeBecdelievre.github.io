@@ -17,6 +17,7 @@
    • equipe : blocs de crédits sous le texte. Chaque bloc est
      ["Titre", [ ["Rôle", "Nom"], "ligne simple", … ]]  (titre "" = pas de titre).
    • lien : ["Texte du bouton", "https://…"] pour renvoyer vers un site extérieur.
+   • note : petite ligne en italique sous le texte (ex. source d'une citation).
    • creditPhotos : ajouté à la légende de chaque photo du projet.
    ===================================================================== */
 
@@ -102,7 +103,7 @@ const PROJETS = [
       ["Rôle", "Metteure en scène"],
       ["Année", "2026"]
     ],
-    pdf: "",                        // ← mettre ici le lien du PDF
+    pdf: "documents/L-Elisir-d-Amore-projet-de-mise-en-scene.pdf",
     imageAccueil: "images/elisir-1.jpg",
     images: [
       ["images/elisir-1.jpg", "*Scène de la Comédie Italienne*, 1753, Nicolas LANCRET"],
@@ -120,8 +121,12 @@ const PROJETS = [
     accroche: "Assister à la création de la mise en scène : dramaturgie, chorégraphies et direction d’acteurs aux côtés du metteur en scène.",
     sansPhrase: true,               // pas de petite phrase en italique à la fin du texte
     texte: [
-      "Assister à la création de la mise en scène et collaborer avec le metteur en scène sur la dramaturgie, les chorégraphies et la direction d’acteurs."
+      "Assister à la création de la mise en scène et collaborer avec le metteur en scène sur la dramaturgie, les chorégraphies et la direction d’acteur.",
+      "*Don Giovanni* est un *dramma giocoso*, un drame joyeux, mais celui-ci s’ouvre sur un assassinat. « Ça reste une comédie, mais dans un écrin sombre. »",
+      "L’action se situe au XVIIIᵉ siècle, « classique mais pas si élégant que ça, plutôt inspiré de Goya ». Le décor, central dans cette mise en scène, prend la forme d’une estrade entourée de rideaux. Sur le plan pratique, il facilite les changements de lieu. Mais il est aussi porteur de sens : il figure le grand lit à baldaquin de Don Giovanni et fait naître un théâtre dans le théâtre, mise en abyme du jeu du séducteur.",
+      "Seul personnage vêtu de rouge, Don Giovanni se détache des autres protagonistes, habillés de gris et de bleu. « C’est un feu follet, une machine de séduction, toujours en mouvement. Alors que le reste du monde est en deuil, il représente l’énergie vitale par excellence. »"
     ],
+    note: "Citations de Jean-Christophe MAST (metteur en scène)",
     fiche: [
       ["Œuvre", "*Don Giovanni*, W. A. Mozart"],
       ["Rôle", "Assistante metteur en scène"],
@@ -171,11 +176,10 @@ const PROJETS = [
     livret: "Livret de Johann Gottlieb Stephanie",
     accroche: "Entre opéra bouffe et opéra seria, le souvenir du Pacha Selim nous ouvre les portes du sérail.",
     texte: [
-      "Collaboration avec le metteur en scène sur l’adaptation des dialogues en français. Assister sur la direction d’acteurs dans les parties parlées et chantées.",
-      "Tout l’opéra est une réminiscence de ce que le Pacha Selim a vécu avec Konstanze. C’est une mise en scène fondée autour de ce personnage, qui est le seul à ne pas chanter dans l’opéra. Nous avons insisté sur le jeu d’acteur et l’évolution des sentiments du personnage.",
-      "Pour le décor, nous avons eu l’idée du souvenir : le sérail est fantasmé, comme on l’imaginait au XVIIIᵉ siècle. C’est une prison, mais nous avons joué sur le thème du rêve en faisant des cages en moucharabieh, donc légères et avec des transparences.",
-      "Nous avons traité cet opéra comme une comédie, dans les dialogues et les chorégraphies, avec le contraste entre les personnages de l’opéra bouffe (Pedrillo, Blondchen, Osmin) et ceux de l’opéra seria (Konstanze et Belmonte)."
+      "Collaboration avec le metteur en scène sur l’adaptation des dialogues en français. Assister sur la direction d’acteur dans les parties parlées et chantées.",
+      "“Dans notre mise en scène, le sérail devient un palais-cage : des cages suspendues et diaphanes où chaque personnage est captif de son désir, de sa fidélité ou de sa brutalité. Nous avons tendu au maximum le contraste entre les personnages nobles hérités de l’opéra seria et les figures de l’opéra bouffe, dont la légèreté révèle souvent une vérité plus crue. Nous avons situé l’action dans un Orient des années 1920, à l’aube de la République turque, où un monde ancien vacille, à l’image des sentiments des personnages. Chez Mozart, il n’y a jamais d’amour pleinement heureux, seulement des cœurs qui essaient d’aimer, entre regrets et espoir.”"
     ],
+    note: "Jean-Christophe MAST (metteur en scène)",
     fiche: [
       ["Œuvre", "*Die Entführung aus dem Serail*, W. A. Mozart"],
       ["Rôle", "Assistante metteur en scène"],
