@@ -44,8 +44,8 @@ const PROJETS = [
       "J’ai eu la possibilité de participer à l’élaboration d’un spectacle en occupant les fonctions suivantes : metteure en scène, dramaturge, éclairagiste, scénographe, interprète (chant, théâtre)."
     ],
     fiche: [
-      ["Rôle", "Metteure en scène, dramaturge et scénographe"],
-      ["Cadre", "Atelier dramaturgie, Université Paris 8 (Musicologie)"],
+      ["Rôle", "Metteure en scène, dramaturge et éclairagiste"],
+      ["Cadre", "Atelier dramaturgie (Musicologie), Université Paris 8"],
       ["Direction pédagogique", "Carmelo Agnello"],
       ["Spectacles", ["*L’Écho d’une absence* (2022)", "*Récits en scène : les dessous de la parole* (2023)", "*Des mots, des voix…* (2024)", "*Corps à cœurs* (2026)"]],
       ["Années", "2022 – 2026"]
@@ -103,7 +103,7 @@ const PROJETS = [
       ["Rôle", "Metteure en scène"],
       ["Année", "2026"]
     ],
-    pdf: "documents/L-Elisir-d-Amore-projet-de-mise-en-scene.pdf",
+    pdf: "documents/L-Elisir-d-Amore-projet-de-mise-en-scene.pdf?v=2",
     imageAccueil: "images/elisir-1.jpg",
     images: [
       ["images/elisir-1.jpg", "*Scène de la Comédie Italienne*, 1753, Nicolas LANCRET"],
